@@ -9,7 +9,7 @@ import PatientReviewsSection from "@/components/PatientReviewsSection";
 const HOLIDAY_CLOSURES = [
   // Each line hides automatically after its end time (HST, UTC-10)
   { label: "Liliha Office", dates: "December 25–26", until: "2026-12-27T00:00:00-10:00" },
-  { label: "Aiea Office", dates: "December 15–23", until: "2026-12-24T00:00:00-10:00" },
+  { label: "Aiea Office", dates: "December 15–23 & December 25", until: "2026-12-26T00:00:00-10:00" },
   { label: "Both Offices", dates: "January 1", until: "2027-01-02T00:00:00-10:00" },
 ];
 
