@@ -6,9 +6,38 @@ import { Button } from "@/components/ui/button";
 import { PhoneCall, ArrowRightCircle, MapPin, ShieldCheck, HeartPulse, Stethoscope, Award, Star, Activity, CheckCircle2, ArrowRight, Calendar } from "lucide-react";
 import PatientReviewsSection from "@/components/PatientReviewsSection";
 
+const HOLIDAY_CLOSURES = [
+  // Each line hides automatically after its end time (HST, UTC-10)
+  { label: "Liliha Office", dates: "December 25–26", until: "2026-12-27T00:00:00-10:00" },
+  { label: "Aiea Office", dates: "December 15–23", until: "2026-12-24T00:00:00-10:00" },
+  { label: "Both Offices", dates: "January 1", until: "2027-01-02T00:00:00-10:00" },
+];
+
 export default function HomePage() {
+  const activeClosures = HOLIDAY_CLOSURES.filter((c) => Date.now() < Date.parse(c.until));
   return (
     <div className="bg-slate-50 min-h-screen">
+      {/* Holiday Closure Notice (auto-hides after end dates) */}
+      {activeClosures.length > 0 && (
+        <div className="bg-orange-500 py-4 px-4">
+          <div className="max-w-7xl mx-auto text-center text-white text-base sm:text-lg font-medium leading-relaxed">
+            <p className="font-bold text-lg sm:text-xl">⚠️ Holiday Closure Notice</p>
+            <p>Our offices will be closed on the following dates:</p>
+            <ul>
+              {activeClosures.map((c) => (
+                <li key={c.label}>
+                  <strong>{c.label}:</strong> {c.dates}
+                </li>
+              ))}
+            </ul>
+            <p>
+              Please plan your appointments accordingly. Thank you for your understanding, and happy holidays!
+            </p>
+            <p className="font-semibold">AcuTherapy Clinics</p>
+          </div>
+        </div>
+      )}
+
       <Helmet>
         <title>Acupuncture Clinic Honolulu & Aiea | Dr. David Cai | AcuTherapy Clinics</title>
         <meta name="description" content="AcuTherapy Clinics — acupuncture in Honolulu and Aiea, Hawaii. Dr. David Cai, 30+ years treating pain, auto injuries, and workplace injuries. Insurance accepted including PIP and Workers' Comp." />
