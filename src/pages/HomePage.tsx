@@ -9,21 +9,6 @@ import PatientReviewsSection from "@/components/PatientReviewsSection";
 export default function HomePage() {
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Liliha Closure Notice */}
-      <div className="bg-orange-500 py-4 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-white text-base sm:text-lg font-medium leading-relaxed">
-            ⚠️ Our Liliha Office will be closed{" "}
-            <strong>November 16th – December 6th, 2026</strong>, reopening December 7th.{" "}
-            Our <strong>Aiea Office remains OPEN</strong> during this time.
-            <br />
-            <a href="tel:8085287177" className="underline font-bold hover:text-orange-100">
-              Call or text (808) 528-7177
-            </a>{" "}to schedule your appointment.
-          </p>
-        </div>
-      </div>
-
       <Helmet>
         <title>Acupuncture Clinic Honolulu & Aiea | Dr. David Cai | AcuTherapy Clinics</title>
         <meta name="description" content="AcuTherapy Clinics — acupuncture in Honolulu and Aiea, Hawaii. Dr. David Cai, 30+ years treating pain, auto injuries, and workplace injuries. Insurance accepted including PIP and Workers' Comp." />
