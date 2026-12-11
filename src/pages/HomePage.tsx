@@ -33,7 +33,6 @@ export default function HomePage() {
             <p>
               Please plan your appointments accordingly. Thank you for your understanding, and happy holidays!
             </p>
-            <p className="font-semibold">AcuTherapy Clinics</p>
           </div>
         </div>
       )}
